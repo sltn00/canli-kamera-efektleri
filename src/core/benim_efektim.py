@@ -13,11 +13,26 @@ def popart(kare: np.ndarray, t: float) -> np.ndarray:
     return np.vstack([ust, alt])
 
 
-# def efektim(kare: np.ndarray, t: float) -> np.ndarray:
-#     sonuc = kare.copy()
-#     ...
-#     return sonuc
+def dalga(kare: np.ndarray, t: float) -> np.ndarray:
+    """Goruntuyu zamanla degisen dalga efektiyle bozar."""
+    sonuc = kare.copy()
+    yukseklik, genislik = kare.shape[:2]
+
+    genlik = 12
+    dalga_boyu = 40
+    hiz = 3
+
+    for y in range(yukseklik):
+        kayma = int(
+            genlik * np.sin(2 * np.pi * y / dalga_boyu + t * hiz)
+        )
+        sonuc[y] = np.roll(kare[y], kayma, axis=0)
+
+    return sonuc.astype(np.uint8)
 
 
 # Yeni efektini yazınca buraya ekle: "isim": fonksiyon
-EFEKTLER = {"Pop-art": popart}
+EFEKTLER = {
+    "Pop-art": popart,
+    "Dalga": dalga
+}
